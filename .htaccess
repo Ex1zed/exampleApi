@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine on
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    AddDefaultCharset UTF-8
+    RewriteRule ^(.*)$ index.php?rout=$1 [L,QSA]
+</IfModule>
+<IfModule mod_mime.c>
+    AddDefaultCharset UTF-8
+    AddCharset UTF-8 .html .css .js .php .txt .json .xml
+</IfModule>
+Options -Indexes
