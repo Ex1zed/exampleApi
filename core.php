@@ -1,6 +1,8 @@
 <?php
     function getUsers($params){
         $users = $params -> query('SELECT * from `users`');
+        /* params - это объект класса getUsers,
+        который содержит в себе метод puery, который в свою очередь выполняет SQL-запрос*/
         $userList = [];
         while($user = mysqli_fetch_assoc($users)){
             $userList[] = $user;
@@ -8,6 +10,8 @@
         echo json_encode($userList, JSON_UNESCAPED_UNICODE);
     }
     function getUser($connect, $id){
+        $id = (int)$id;
+        $id=mysqli_real_escape_string($connect, $id);
         $user = $connect -> query("SELECT * from `users` WHERE `users`.`id` = '$id'");
         if(mysqli_num_rows($user) === 0){
             http_response_code(404);
@@ -16,6 +20,8 @@
         else{
             $one = mysqli_fetch_assoc($user);
             echo json_encode($one, JSON_UNESCAPED_UNICODE);
+            /*one - это переменная содержит результат запроса query и возвращает ассоциативный массив
+            который представляет результат а json_decode преобразует PHP значение в строку данных формата JSON*/
         }
     }
     function addUser($connect, $array){
